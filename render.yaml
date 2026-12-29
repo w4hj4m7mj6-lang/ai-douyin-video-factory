@@ -2,8 +2,7 @@ services:
   - type: web
     name: ai-douyin-video-factory
     runtime: static
-    buildCommand: ""
+    buildCommand: 'echo "No build step required"'
     staticPublishPath: .
-    plan: free
     previews:
       generation: automatic
