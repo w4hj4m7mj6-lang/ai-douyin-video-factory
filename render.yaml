@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: ai-douyin-video-factory
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    plan: free
+    previews:
+      generation: automatic
