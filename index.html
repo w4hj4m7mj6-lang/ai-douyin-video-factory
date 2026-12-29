@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>市场有数｜AI抖音视频工厂</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364d;--muted:#9aabc0;--orange:#ff9d42;--white:#edf3fa}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#111c2b);color:var(--white);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:980px;margin:auto;padding:28px 18px 60px}header{margin-bottom:24px}h1{font-size:28px;margin:0}h2{font-size:18px;margin:0 0 14px}.sub,.hint{color:var(--muted)}.tag{color:var(--orange);font-weight:700;letter-spacing:1px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-weight:650;margin-bottom:6px}input,select,textarea{width:100%;background:#0b1422;color:var(--white);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
+textarea{min-height:92px;resize:vertical}.wide{grid-column:1/-1}button{background:var(--orange);color:#1b2430;border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer;margin:8px 8px 0 0}button.secondary{background:#26364d;color:var(--white)}.output{white-space:pre-wrap;background:#0a1320;border:1px solid var(--line);padding:16px;border-radius:10px;min-height:120px;overflow-wrap:anywhere}
+small{color:var(--muted)}.warning{border-left:3px solid var(--orange);padding:8px 12px;background:#201d1a;color:#f5d5b7}
+</style></head>
+<body><main>
+<header><div class="tag">MARKET HAS DATA · VIDEO STUDIO</div><h1>市场有数｜AI抖音视频工厂</h1><div class="sub">财经短视频脚本、分镜与字幕工作台 · 约60秒 · 竖屏9:16</div></header>
+<section class="panel"><h2>① 输入本期素材</h2><div class="grid">
+<div><label for="topic">视频主题</label><input id="topic" value="今日A股市场观察"></div>
+<div><label for="market">市场范围</label><select id="market"><option>A股</option><option>纳斯达克100</option><option>日经225</option><option>英国富时100</option><option>全球市场</option></select></div>
+<div><label for="date">数据日期</label><input id="date" type="date"></div>
+<div><label for="tone">表达风格</label><select id="tone"><option>客观、清晰、有节奏</option><option>通俗解释型</option><option>盘面复盘型</option></select></div>
+<div class="wide"><label for="facts">已核实行情事实（必填：指数点位/涨跌幅/来源；没有的数据请写“暂无”）</label><textarea id="facts" placeholder="示例：沪指收于……，涨跌……；数据来源：……；截至日期：……"></textarea></div>
+<div class="wide"><label for="view">核心观点与风险提示</label><textarea id="view" placeholder="写下你希望解释的现象、观察角度和风险提示；不要写未经核实的预测。"></textarea></div>
+</div><p class="warning">发布前必须核对行情、日期和来源。工具不会编造实时行情，也不提供个性化买卖建议。</p>
+<button id="make">生成60秒脚本与分镜</button><button class="secondary" id="clear">清空结果</button></section>
+<section class="panel"><h2>② 口播稿 / 分镜</h2><div id="script" class="output">填写素材后点击生成。</div><button class="secondary" id="copyScript">复制脚本</button><button class="secondary" id="downloadScript">下载脚本 TXT</button></section>
+<section class="panel"><h2>③ 字幕文件（SRT）</h2><div id="srt" class="output">生成脚本后自动生成字幕。</div><button class="secondary" id="downloadSrt">下载 SRT 字幕</button></section>
+<section class="panel"><h2>④ 制作建议</h2><ul><li>画面：9:16竖屏，深蓝灰底色，橙色突出关键数字，白色字幕。</li><li>素材：使用已核实的指数走势图、公开市场数据和自制图表。</li><li>配音：可将口播稿导入剪映，选择清晰自然的普通话AI配音。</li><li>发布：人工复核事实、版权和平台规则后，由账号本人确认发布。</li></ul><small>当前版本为零付费API原型：本地生成文本与字幕，不自动抓取行情、不自动发布、不保证收益。</small></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let lastScript="",lastSrt="";
+function esc(s){return s.trim()}
+function time(n){return "00:00:"+String(n).padStart(2,"0")+",000"}
+function download(name,text){const a=document.createElement("a"),u=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$("make").onclick=()=>{
+ const topic=esc($("topic").value),market=$("market").value,date=$("date").value||"请补充数据日期",facts=esc($("facts").value),view=esc($("view").value);
+ if(!topic||!facts){alert("请至少填写视频主题和已核实行情事实。");return}
+ const parts=[
+ ["00:00-00:06","开场","大家好，这里是市场有数。今天我们用一分钟，聊聊"+topic+"。"],
+ ["00:06-00:20","数据概览","先看数据。"+market+"相关信息："+facts+"。以上数据日期："+date+"。"],
+ ["00:20-00:38","现象解读",view||"从已提供的数据出发，先区分短期波动和中长期趋势，避免只凭单日涨跌下结论。"],
+ ["00:38-00:52","关键观察","接下来重点观察成交变化、行业分化以及后续公开数据验证。单一指标不能代表全部市场情况。"],
+ ["00:52-01:00","风险提示与结尾","以上是公开信息整理，不构成投资建议。市场有风险，决策需谨慎。这里是市场有数，我们下期见。"]
+ ];
+ lastScript=topic+"\n市场范围："+market+"｜数据日期："+date+"\n\n"+parts.map(p=>p[0]+"｜"+p[1]+"\n"+p[2]).join("\n\n")+"\n\n制作备注：请在发布前逐项核对数据来源、数字、日期及版权。";
+ $("script").textContent=lastScript;
+ lastSrt=parts.map((p,i)=>(i+1)+"\n"+time([0,6,20,38,52][i])+" --> "+time([6,20,38,52,60][i])+"\n"+p[2]).join("\n\n");
+ $("srt").textContent=lastSrt;
+};
+$("copyScript").onclick=async()=>{if(!lastScript)return alert("请先生成脚本");try{await navigator.clipboard.writeText(lastScript);alert("脚本已复制")}catch(e){alert("复制失败，请长按文本手动复制")}};
+$("downloadScript").onclick=()=>lastScript?download("市场有数_口播脚本.txt",lastScript):alert("请先生成脚本");
+$("downloadSrt").onclick=()=>lastSrt?download("市场有数_字幕.srt",lastSrt):alert("请先生成脚本");
+$("clear").onclick=()=>{lastScript="";lastSrt="";$("script").textContent="填写素材后点击生成。";$("srt").textContent="生成脚本后自动生成字幕。"};
+</script></body></html>
